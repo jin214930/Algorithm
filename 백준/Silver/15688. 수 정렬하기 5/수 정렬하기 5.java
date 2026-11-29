@@ -7,15 +7,16 @@ public class Main {
         BufferedWriter bw = new BufferedWriter(new OutputStreamWriter(System.out));
 
         int n = Integer.parseInt(br.readLine());
-
         int[] a = new int[n];
-        for (int i = 0; i < n; i++)
+        for (int i = 0; i < n; i++) {
             a[i] = Integer.parseInt(br.readLine());
+        }
 
         Arrays.sort(a);
 
-        for (int i = 0; i < n; i++)
-            bw.write(a[i] + "\n");
+        for (int i : a) {
+            bw.write(i + "\n");
+        }
 
         bw.flush();
     }
