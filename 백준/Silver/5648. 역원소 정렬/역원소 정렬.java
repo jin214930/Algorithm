@@ -8,22 +8,25 @@ public class Main {
 
         StringTokenizer st = new StringTokenizer(br.readLine());
         int n = Integer.parseInt(st.nextToken());
-        long[] a = new long[n];
 
-        while (n > 0) {
-            while (st.hasMoreTokens()) {
-                String s = st.nextToken();
-                String reversed = new StringBuilder(s).reverse().toString();
-                a[--n] = Long.parseLong(reversed);
-            }
-            if (n > 0)
+        List<Long> list = new ArrayList<>();
+        while (list.size() < n) {
+            while (!st.hasMoreTokens()) {
                 st = new StringTokenizer(br.readLine());
+            }
+            list.add(getReverseNum(st.nextToken()));
         }
 
-        Arrays.sort(a);
-        for (long l : a)
-            bw.write(l + "\n");
+        Collections.sort(list);
+
+        for (long x : list) {
+            bw.write(x + "\n");
+        }
 
         bw.flush();
+    }
+
+    static long getReverseNum(String s) {
+        return Long.parseLong(new StringBuilder(s).reverse().toString());
     }
 }
