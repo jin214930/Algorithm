@@ -2,11 +2,11 @@ import java.io.*;
 import java.util.*;
 
 public class Main {
-    static class Score {
+    static class Student {
         String name;
         int k, e, m;
 
-        public Score(String name, int k, int e, int m) {
+        public Student(String name, int k, int e, int m) {
             this.name = name;
             this.k = k;
             this.e = e;
@@ -19,29 +19,31 @@ public class Main {
         BufferedWriter bw = new BufferedWriter(new OutputStreamWriter(System.out));
 
         int n = Integer.parseInt(br.readLine());
-
-        Score[] scores = new Score[n];
+        Student[] students = new Student[n];
         for (int i = 0; i < n; i++) {
             StringTokenizer st = new StringTokenizer(br.readLine());
             String name = st.nextToken();
             int k = Integer.parseInt(st.nextToken());
             int e = Integer.parseInt(st.nextToken());
             int m = Integer.parseInt(st.nextToken());
-            scores[i] = new Score(name, k, e, m);
+            students[i] = new Student(name, k, e, m);
         }
 
-        Arrays.sort(scores, (a, b) -> {
-            if (a.k != b.k)
-                return b.k - a.k;
-            if (a.e != b.e)
-                return a.e - b.e;
-            if (a.m != b.m)
-                return b.m - a.m;
-            return a.name.compareTo(b.name);
+        Arrays.sort(students, (s1, s2) -> {
+            if (s2.k == s1.k) {
+                if (s1.e == s2.e) {
+                    if (s1.m == s2.m) {
+                        return s1.name.compareTo(s2.name);
+                    }
+                    return s2.m - s1.m;
+                }
+                return s1.e - s2.e;
+            }
+            return s2.k - s1.k;
         });
 
-        for (Score score : scores) {
-            bw.write(score.name + "\n");
+        for (Student student : students) {
+            bw.write(student.name + "\n");
         }
 
         bw.flush();
