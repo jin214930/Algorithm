@@ -7,20 +7,28 @@ public class Main {
         BufferedWriter bw = new BufferedWriter(new OutputStreamWriter(System.out));
 
         int n = Integer.parseInt(br.readLine());
-        Long[] a = new Long[n];
+
         Map<Long, Integer> map = new HashMap<>();
         for (int i = 0; i < n; i++) {
-            a[i] = Long.parseLong(br.readLine());
-            map.put(a[i], map.getOrDefault(a[i], 0) + 1);
+            long x = Long.parseLong(br.readLine());
+            map.put(x, map.getOrDefault(x, 0) + 1);
         }
 
-        Arrays.sort(a, (o1, o2) -> {
-            if (Objects.equals(map.get(o1), map.get(o2)))
-                return o1.compareTo(o2);
-            return map.get(o2) - map.get(o1);
-        });
+        long ans = 0;
+        int cnt = 0;
 
-        bw.write(a[0] + "");
+        for (long x : map.keySet()) {
+            int value = map.get(x);
+            if (value > cnt) {
+                cnt = value;
+                ans = x;
+            } else if (value == cnt && x < ans) {
+                ans = x;
+            }
+        }
+
+        bw.write(ans + "");
+
         bw.flush();
     }
 }
