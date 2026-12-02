@@ -13,16 +13,14 @@ public class Main {
         Map<String, String> map = new HashMap<>();
         for (int i = 0; i < n; i++) {
             st = new StringTokenizer(br.readLine());
-            String a = st.nextToken();
-            String b = st.nextToken();
-            map.put(a, b);
+            String site = st.nextToken();
+            String password = st.nextToken();
+            map.put(site, password);
         }
 
-        for (int i = 0; i < m; i++) {
-            String s = br.readLine();
-            bw.write(map.get(s) + "\n");
+        while (m-- > 0) {
+            bw.write(map.get(br.readLine()) + "\n");
         }
-
 
         bw.flush();
     }
