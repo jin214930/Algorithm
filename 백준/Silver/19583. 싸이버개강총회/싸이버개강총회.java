@@ -2,38 +2,46 @@ import java.io.*;
 import java.util.*;
 
 public class Main {
-	public static void main(String[] args) throws IOException {
-		BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
-		BufferedWriter bw = new BufferedWriter(new OutputStreamWriter(System.out));
+    public static void main(String[] args) throws IOException {
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        BufferedWriter bw = new BufferedWriter(new OutputStreamWriter(System.out));
 
-		StringTokenizer st = new StringTokenizer(br.readLine());
-		String s = st.nextToken();
-		String e = st.nextToken();
-		String q = st.nextToken();
+        StringTokenizer st = new StringTokenizer(br.readLine());
+        int s = timeToInt(st.nextToken());
+        int e = timeToInt(st.nextToken());
+        int q = timeToInt(st.nextToken());
 
-		Set<String> set = new HashSet<>();
+        Set<String> set1 = new HashSet<>();
+        Set<String> set2 = new HashSet<>();
 
-		int ans = 0;
-		while (true) {
-			String line = br.readLine();
+        String p;
+        while ((p = br.readLine()) != null) {
+            st = new StringTokenizer(p);
+            int t = timeToInt(st.nextToken());
+            String name = st.nextToken();
 
-			if (line == null)
-				break;
+            if (t <= s) {
+                set1.add(name);
+            } else if (t >= e && t <= q) {
+                set2.add(name);
+            }
+        }
 
-			st = new StringTokenizer(line);
-			String t = st.nextToken();
-			String name = st.nextToken();
+        int ans = 0;
+        for (String name : set1) {
+            if (set2.contains(name)) {
+                ans++;
+            }
+        }
 
-			if (t.compareTo(s) <= 0)
-				set.add(name);
-			else if (t.compareTo(e) >= 0 && t.compareTo(q) <= 0) {
-				if (set.contains(name))
-					ans++;
-				set.remove(name);
-			}
-		}
+        bw.write(ans + "\n");
 
-		bw.write(ans + "");
-		bw.flush();
-	}
+        bw.flush();
+    }
+
+    static int timeToInt(String s) {
+        String h = s.substring(0, 2);
+        String m = s.substring(3);
+        return Integer.parseInt(h) * 60 + Integer.parseInt(m);
+    }
 }
