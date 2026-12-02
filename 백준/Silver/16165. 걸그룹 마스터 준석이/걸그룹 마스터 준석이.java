@@ -10,33 +10,33 @@ public class Main {
         int n = Integer.parseInt(st.nextToken());
         int m = Integer.parseInt(st.nextToken());
 
-        Map<String, List<String>> groupMap = new HashMap<>();
-        Map<String, String> memberMap = new HashMap<>();
+        Map<String, String> map1 = new HashMap<>();
+        Map<String, List<String>> map2 = new HashMap<>();
 
         for (int i = 0; i < n; i++) {
-            String groupName = br.readLine();
+            String group = br.readLine();
             int k = Integer.parseInt(br.readLine());
+            map2.put(group, new ArrayList<>());
+            while (k-- > 0) {
+                String name = br.readLine();
+                map1.put(name, group);
+                map2.get(group).add(name);
+            }
 
-            for (int j = 0; j < k; j++) {
-                String memberName = br.readLine();
-                groupMap.putIfAbsent(groupName, new ArrayList<>());
-                groupMap.get(groupName).add(memberName);
-                memberMap.put(memberName, groupName);
+            Collections.sort(map2.get(group));
+        }
+
+        while (m-- > 0) {
+            String s = br.readLine();
+            int x = Integer.parseInt(br.readLine());
+            if (x == 0) {
+                for (String name : map2.get(s)) {
+                    bw.write(name + "\n");
+                }
+            } else {
+                bw.write(map1.get(s) + "\n");
             }
         }
-
-        for (int i = 0; i < m; i++) {
-            String name = br.readLine();
-            int type = Integer.parseInt(br.readLine());
-            if (type == 0) {
-                List<String> group = groupMap.get(name);
-                Collections.sort(group);
-                for (String s : groupMap.get(name))
-                    bw.write(s + "\n");
-            } else
-                bw.write(memberMap.get(name) + "\n");
-        }
-
 
         bw.flush();
     }
