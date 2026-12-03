@@ -7,29 +7,31 @@ public class Main {
         BufferedWriter bw = new BufferedWriter(new OutputStreamWriter(System.out));
 
         int n = Integer.parseInt(br.readLine());
-        int[] a = new int[n];
-
         StringTokenizer st = new StringTokenizer(br.readLine());
-        for (int i = 0; i < n; i++) {
-            a[i] = Integer.parseInt(st.nextToken());
-        }
-
         int ans = 0;
-        for (int x : a) {
-            boolean isPrime = true;
-            for (int i = 2; i * i <= x; i++) {
-                if (x % i == 0) {
-                    isPrime = false;
-                    break;
-                }
-            }
-            
-            if (x != 1 && isPrime) {
+        for (int i = 0; i < n; i++) {
+            int x = Integer.parseInt(st.nextToken());
+            if (isPrime(x)) {
                 ans++;
             }
         }
 
         bw.write(ans + "");
+
         bw.flush();
+    }
+
+    static boolean isPrime(int x) {
+        if (x == 1) {
+            return false;
+        }
+
+        for (int i = 2; i * i <= x; i++) {
+            if (x % i == 0) {
+                return false;
+            }
+        }
+
+        return true;
     }
 }
