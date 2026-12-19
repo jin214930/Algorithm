@@ -2,46 +2,47 @@ import java.io.*;
 import java.util.*;
 
 public class Main {
-	static int n, m;
-	static int[] a;
-	static Set<List<Integer>> set = new LinkedHashSet<>();
+    static int n, m;
+    static int[] a;
+    static Set<List<Integer>> set = new LinkedHashSet<>();
 
-	static void go(int idx, List<Integer> list) {
-		if (list.size() == m) {
-			set.add(new ArrayList<>(list));
-			return;
-		}
+    public static void main(String[] args) throws IOException {
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        BufferedWriter bw = new BufferedWriter(new OutputStreamWriter(System.out));
 
-		for (int i = idx; i < n; i++) {
-			list.add(a[i]);
-			go(i, list);
-			list.remove(list.size() - 1);
-		}
-	}
+        StringTokenizer st = new StringTokenizer(br.readLine());
+        n = Integer.parseInt(st.nextToken());
+        m = Integer.parseInt(st.nextToken());
+        a = new int[n];
 
-	public static void main(String[] args) throws IOException {
-		BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
-		BufferedWriter bw = new BufferedWriter(new OutputStreamWriter(System.out));
+        st = new StringTokenizer(br.readLine());
+        for (int i = 0; i < n; i++) {
+            a[i] = Integer.parseInt(st.nextToken());
+        }
+        Arrays.sort(a);
 
-		StringTokenizer st = new StringTokenizer(br.readLine());
-		n = Integer.parseInt(st.nextToken());
-		m = Integer.parseInt(st.nextToken());
+        go(new ArrayList<>(), 0);
 
-		a = new int[n];
-		st = new StringTokenizer(br.readLine());
-		for (int i = 0; i < n; i++)
-			a[i] = Integer.parseInt(st.nextToken());
+        for (List<Integer> tmp : set) {
+            for (int x : tmp) {
+                bw.write(x + " ");
+            }
+            bw.write("\n");
+        }
 
-		Arrays.sort(a);
+        bw.flush();
+    }
 
-		go(0, new ArrayList<>());
+    static void go(List<Integer> tmp, int idx) {
+        if (tmp.size() == m) {
+            set.add(new ArrayList<>(tmp));
+            return;
+        }
 
-		for (List<Integer> list : set) {
-			for (int i : list)
-				bw.write(i + " ");
-			bw.write("\n");
-		}
-
-		bw.flush();
-	}
+        for (int i = idx; i < n; i++) {
+            tmp.add(a[i]);
+            go(tmp, i);
+            tmp.remove(tmp.size() - 1);
+        }
+    }
 }
