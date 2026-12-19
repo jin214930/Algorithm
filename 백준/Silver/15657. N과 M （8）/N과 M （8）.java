@@ -2,44 +2,45 @@ import java.io.*;
 import java.util.*;
 
 public class Main {
-	static int n, m;
-	static int[] a;
-	static StringBuilder sb = new StringBuilder();
+    static int n, m;
+    static int[] a, b;
+    static StringBuilder sb = new StringBuilder();
 
-	static void go(int idx, List<Integer> list) {
-		if (list.size() == m) {
-			for (int i : list)
-				sb.append(i).append(" ");
-			sb.append("\n");
-			return;
-		}
+    public static void main(String[] args) throws IOException {
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        BufferedWriter bw = new BufferedWriter(new OutputStreamWriter(System.out));
 
-		for (int i = idx; i < n; i++) {
-			list.add(a[i]);
-			go(i, list);
-			list.remove(list.size() - 1);
+        StringTokenizer st = new StringTokenizer(br.readLine());
+        n = Integer.parseInt(st.nextToken());
+        m = Integer.parseInt(st.nextToken());
+        a = new int[n];
 
-		}
-	}
+        st = new StringTokenizer(br.readLine());
+        for (int i = 0; i < n; i++) {
+            a[i] = Integer.parseInt(st.nextToken());
+        }
+        Arrays.sort(a);
 
-	public static void main(String[] args) throws IOException {
-		BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
-		BufferedWriter bw = new BufferedWriter(new OutputStreamWriter(System.out));
+        b = new int[m];
+        go(0, 0);
 
-		StringTokenizer st = new StringTokenizer(br.readLine());
-		n = Integer.parseInt(st.nextToken());
-		m = Integer.parseInt(st.nextToken());
+        bw.write(sb.toString());
 
-		a = new int[n];
-		st = new StringTokenizer(br.readLine());
-		for (int i = 0; i < n; i++)
-			a[i] = Integer.parseInt(st.nextToken());
+        bw.flush();
+    }
 
-		Arrays.sort(a);
+    static void go(int depth, int idx) {
+        if (depth == m) {
+            for (int i = 0; i < m; i++) {
+                sb.append(b[i] + " ");
+            }
+            sb.append("\n");
+            return;
+        }
 
-		go(0, new ArrayList<>());
-
-		bw.write(sb.toString());
-		bw.flush();
-	}
+        for (int i = idx; i < n; i++) {
+            b[depth] = a[i];
+            go(depth + 1, i);
+        }
+    }
 }
