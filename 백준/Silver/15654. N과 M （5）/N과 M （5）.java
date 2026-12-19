@@ -2,50 +2,51 @@ import java.io.*;
 import java.util.*;
 
 public class Main {
-	static int n, m;
-	static int[] a;
-	static boolean[] visited;
-	static StringBuilder sb = new StringBuilder();
+    static int n, m;
+    static int[] a, b;
+    static boolean[] visited;
+    static StringBuilder sb = new StringBuilder();
 
-	static void go(List<Integer> list) {
-		if (list.size() == m) {
-			for (int i : list)
-				sb.append(i).append(" ");
-			sb.append("\n");
-			return;
-		}
+    public static void main(String[] args) throws IOException {
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        BufferedWriter bw = new BufferedWriter(new OutputStreamWriter(System.out));
 
-		for (int i = 0; i < n; i++) {
-			if (visited[i])
-				continue;
-			visited[i] = true;
-			list.add(a[i]);
-			go(list);
-			list.remove(list.size() - 1);
-			visited[i] = false;
-		}
-	}
+        StringTokenizer st = new StringTokenizer(br.readLine());
+        n = Integer.parseInt(st.nextToken());
+        m = Integer.parseInt(st.nextToken());
+        a = new int[n];
 
-	public static void main(String[] args) throws IOException {
-		BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
-		BufferedWriter bw = new BufferedWriter(new OutputStreamWriter(System.out));
+        st = new StringTokenizer(br.readLine());
+        for (int i = 0; i < n; i++) {
+            a[i] = Integer.parseInt(st.nextToken());
+        }
+        Arrays.sort(a);
 
-		StringTokenizer st = new StringTokenizer(br.readLine());
-		n = Integer.parseInt(st.nextToken());
-		m = Integer.parseInt(st.nextToken());
+        visited = new boolean[n];
+        b = new int[m];
+        go(0);
 
-		a = new int[n];
-		st = new StringTokenizer(br.readLine());
-		for (int i = 0; i < n; i++)
-			a[i] = Integer.parseInt(st.nextToken());
+        bw.write(sb.toString());
 
-		visited = new boolean[n];
+        bw.flush();
+    }
 
-		Arrays.sort(a);
+    static void go(int depth) {
+        if (depth == m) {
+            for (int i = 0; i < m; i++) {
+                sb.append(b[i] + " ");
+            }
+            sb.append("\n");
+            return;
+        }
 
-		go(new ArrayList<>());
-
-		bw.write(sb.toString());
-		bw.flush();
-	}
+        for (int i = 0; i < n; i++) {
+            if (visited[i])
+                continue;
+            visited[i] = true;
+            b[depth] = a[i];
+            go(depth + 1);
+            visited[i] = false;
+        }
+    }
 }
